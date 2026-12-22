@@ -19,7 +19,7 @@ Esta carpeta es el sitio completo, listo para publicar. No necesita instalar nad
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | Página de inicio |
-| `estrategia.html`, `cultura.html`, `liderazgo.html`, `talento.html`, `analytics.html`, `soporte-rrhh.html` | Una página por servicio |
+| `estrategia.html`, `cultura.html`, `liderazgo.html`, `talento.html`, `analytics.html`, `soporte-rrhh.html` | Una página por solución |
 | `diagnostico.html` | Landing de la campaña de Google Ads |
 | `personas.html`, `nosotros.html`, `recursos.html`, `contacto.html` | Páginas internas |
 | `privacidad.html` | Política de privacidad, cookies y términos (borrador a revisar por un abogado) |
@@ -85,11 +85,11 @@ Hacelo solo cuando Decidir esté de acuerdo en reemplazar su sitio actual.
 1. Publicá el sitio y entrá a Google Analytics > **Informes > Tiempo real** para ver tu visita.
 2. En **Administrar > Eventos**, marcá `generate_lead` y `contacto_whatsapp` como **eventos clave**.
 3. En Google Ads, vinculá la cuenta de Analytics (**Herramientas > Cuentas vinculadas > Google Analytics**) e importá esos eventos clave como conversiones.
-4. Usá como URL final de los anuncios `https://TU-DOMINIO/diagnostico`. Las páginas de servicio sirven como vínculos a sitios.
+4. Usá como URL final de los anuncios `https://TU-DOMINIO/diagnostico`. Las páginas de soluciones sirven como vínculos a sitios.
 
-## Fotos de las páginas de servicios
+## Fotos de las páginas de soluciones
 
-Las páginas de servicios muestran una foto en la carpeta `img/` (estrategia, cultura, liderazgo y soporte-rrhh: fotos propias). Talento y Analytics todavía cargan una foto provisoria de Unsplash/Pexels hasta reemplazarla por `img/talento.jpg` e `img/analytics.jpg`. Para cambiar una foto, reemplazá el archivo en `img/` con el mismo nombre (horizontal, unos 1400 px de ancho, JPG de menos de 300 KB).
+Las páginas de soluciones muestran una foto en la carpeta `img/` (estrategia, cultura, liderazgo y soporte-rrhh: fotos propias). Talento y Analytics todavía cargan una foto provisoria de Unsplash/Pexels hasta reemplazarla por `img/talento.jpg` e `img/analytics.jpg`. Para cambiar una foto, reemplazá el archivo en `img/` con el mismo nombre (horizontal, unos 1400 px de ancho, JPG de menos de 300 KB).
 
 La página Recursos quedó oculta: no aparece en el menú, el pie ni el inicio, y tiene `noindex` para que Google no la muestre. El archivo `recursos.html` sigue en la carpeta para reactivarla más adelante.
 
@@ -113,7 +113,7 @@ La página Recursos quedó oculta: no aparece en el menú, el pie ni el inicio, 
 - [ ] Completar `[razón social y CUIT]` y `[fecha]` en `privacidad.html`.
 - [ ] Exportar el logo en alta resolución desde Canva y reemplazar `logo-color.png` y `logo-white.png` (mismo nombre de archivo, fondo transparente).
 - [ ] Hacer revisar `privacidad.html` por un abogado e inscribir la base de datos en la AAIP (Ley 25.326).
-- [ ] Confirmar con Decidir los textos de servicios, plazos y el "diagnóstico sin costo".
+- [ ] Confirmar con Decidir los textos de soluciones, plazos y el "diagnóstico sin costo".
 - [ ] Probar los 4 formularios y el botón de WhatsApp desde un celular.
 - [ ] Los artículos de **Recursos** figuran como "Próximamente": publicarlos o quitarlos.
 
