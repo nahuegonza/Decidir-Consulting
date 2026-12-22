@@ -41,12 +41,12 @@ Esta carpeta es el sitio completo, listo para publicar. No necesita instalar nad
 
 ## 2. Activar los formularios (5 minutos)
 
-El sitio tiene 4 formularios conectados a **Netlify Forms**: contacto (inicio), contacto (página Contacto), diagnóstico y CV.
+El sitio tiene 3 formularios conectados a **Netlify Forms**: contacto, diagnóstico y CV.
 
 1. En tu sitio de Netlify andá a **Forms** (menú de la izquierda).
 2. Hacé clic en **Enable form detection** (Habilitar detección de formularios).
 3. **Volvé a publicar el sitio**: en **Deploys**, arrastrá otra vez la carpeta `decidir-netlify` al recuadro "Drag and drop" de esa pantalla. La detección solo funciona a partir de una nueva publicación.
-4. Volvé a **Forms**: tienen que aparecer los formularios `contacto-inicio`, `contacto`, `diagnostico` y `cv`.
+4. Volvé a **Forms**: tienen que aparecer los formularios `contacto`, `diagnostico` y `cv`.
 5. Hacé una prueba: completá el formulario de `diagnostico.html` en el sitio publicado y fijate que el envío aparezca en **Forms > diagnostico**.
 
 ### Recibir los envíos por email
@@ -114,7 +114,7 @@ La página Recursos quedó oculta: no aparece en el menú, el pie ni el inicio, 
 - [ ] Exportar el logo en alta resolución desde Canva y reemplazar `logo-color.png` y `logo-white.png` (mismo nombre de archivo, fondo transparente).
 - [ ] Hacer revisar `privacidad.html` por un abogado e inscribir la base de datos en la AAIP (Ley 25.326).
 - [ ] Confirmar con Decidir los textos de soluciones, plazos y el "diagnóstico sin costo".
-- [ ] Probar los 4 formularios y el botón de WhatsApp desde un celular.
+- [ ] Probar los 3 formularios y el botón de WhatsApp desde un celular.
 - [ ] Los artículos de **Recursos** figuran como "Próximamente": publicarlos o quitarlos.
 
 ## 6. Cómo actualizar el sitio después

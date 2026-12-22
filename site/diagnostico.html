@@ -389,17 +389,19 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
     <div id="formulario">
       <form name="diagnostico" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form" id="d-form" data-lead novalidate aria-labelledby="d-t"><input type="hidden" name="form-name" value="diagnostico"><p hidden><label>No completar: <input name="bot-field"></label></p>
         <h2 id="d-t">Pedí tu diagnóstico sin costo</h2><p class="muted" style="font-size: 15px; margin-top: -6px">Te contactamos en menos de 24 h hábiles.</p>
-        <label class="field" for="d-nombre">Nombre y apellido<input name="nombre" id="d-nombre" type="text" autocomplete="name" required><span class="err" id="d-nombre-err"></span></label>
         <div class="form-grid">
+          <label class="field" for="d-nombre">Nombre y apellido<input name="nombre" id="d-nombre" type="text" autocomplete="name" required><span class="err" id="d-nombre-err"></span></label>
           <label class="field" for="d-org">Organización<input name="organizacion" id="d-org" type="text" autocomplete="organization" required><span class="err" id="d-org-err"></span></label>
-          <label class="field" for="d-cargo">Cargo<input name="cargo" id="d-cargo" type="text" autocomplete="organization-title" required><span class="err" id="d-cargo-err"></span></label>
         </div>
-        <label class="field" for="d-email">Email laboral<input name="email" id="d-email" type="email" autocomplete="email" required><span class="err" id="d-email-err"></span></label>
         <div class="form-grid">
-          <label class="field" for="d-tam">Tamaño<select name="tamano" id="d-tam"><option>Hasta 50 personas</option><option selected>51 a 200 personas</option><option>201 a 1.000 personas</option><option>Más de 1.000 personas</option></select></label>
-          <label class="field" for="d-tel">Teléfono o WhatsApp<input name="telefono" id="d-tel" type="tel" autocomplete="tel"></label>
+          <label class="field" for="d-email">Email laboral<input name="email" id="d-email" type="email" autocomplete="email" required><span class="err" id="d-email-err"></span></label>
+          <label class="field" for="d-tel">WhatsApp (opcional)<input name="telefono" id="d-tel" type="tel" autocomplete="tel"></label>
         </div>
         <label class="field" for="d-des">Principal desafío<select name="desafio" id="d-des"><option>Crecimiento y estructura</option><option>Cambio cultural o transformación digital</option><option>Liderazgo y sucesión</option><option>Clima y compromiso</option><option>Talento para posiciones clave</option><option>Gestión integral de RRHH</option></select></label>
+        <div class="form-grid">
+          <label class="field" for="d-tam">Tamaño (personas)<select name="tamano" id="d-tam"><option value="Hasta 50 personas">Hasta 50</option><option value="51 a 200 personas" selected>51 a 200</option><option value="201 a 1.000 personas">201 a 1.000</option><option value="Más de 1.000 personas">Más de 1.000</option></select></label>
+          <label class="field" for="d-cargo">Cargo (opcional)<input name="cargo" id="d-cargo" type="text" autocomplete="organization-title"></label>
+        </div>
         <div><label class="consent" for="d-ok"><input name="acepta-privacidad" type="checkbox" id="d-ok" required><span>Acepto la <a href="privacidad.html">política de privacidad</a>.</span></label><span class="err" id="d-ok-err"></span></div>
         <button class="btn btn-accent" type="submit">Pedir diagnóstico</button>
       </form>
