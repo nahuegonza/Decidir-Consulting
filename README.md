@@ -56,6 +56,20 @@ El sitio tiene 3 formularios conectados a **Netlify Forms**: contacto, diagnóst
 3. Poné el email donde querés recibir los contactos (por ejemplo `info@decidirconsulting.com.ar`) y elegí el formulario (o "Any form").
 4. Repetí si querés notificaciones distintas por formulario (por ejemplo, los CV a otra casilla).
 
+### Emails a medida
+
+La función `netlify/functions/avisos-formularios.mjs` se ejecuta con cada envío verificado y manda dos emails con Resend: un aviso interno y una respuesta automática a quien completó el formulario. Los textos y el diseño están en `netlify/lib/emails.mjs`.
+
+Necesita tres variables en **Project configuration > Environment variables**. Si falta alguna, no manda nada y los envíos se guardan igual en **Forms**.
+
+| Variable | Valor |
+| --- | --- |
+| `RESEND_API_KEY` | Clave de Resend con permiso de envío (marcarla como secreta) |
+| `EMAIL_REMITENTE` | `Decidir Consulting <hola@envios.decidirconsulting.com.ar>` |
+| `EMAIL_AVISOS` | Quién recibe los avisos internos, separados por coma |
+
+Después de cambiar una variable hay que volver a desplegar. Pruebas: `node --test tests/*.test.mjs`.
+
 Límites a tener en cuenta: cada envío puede pesar hasta 8 MB (por eso el formulario de CV pide archivos de hasta 5 MB). Los formularios tienen un campo oculto anti-spam.
 
 ## 3. Conectar el dominio decidirconsulting.com.ar (opcional)
