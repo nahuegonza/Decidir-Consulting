@@ -278,6 +278,7 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0; }
 .field input, .field select, .field textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 13px 16px; border: 2px solid transparent; background: var(--field); color: var(--ink); border-radius: var(--r-sm); width: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .field textarea { min-height: 110px; resize: vertical; }
 .field input[type="file"] { padding: 11px; }
 .field [aria-invalid="true"] { border-color: var(--accent); }
@@ -578,6 +579,12 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
       var label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
       var hasFile = !!form.querySelector('input[type="file"]');
+      /* Asunto del aviso por email: suma quién escribe */
+      var subject = form.elements.subject;
+      if (subject) {
+        var who = [form.elements.nombre, form.elements.organizacion].map(function (f) { return f ? f.value.trim() : ''; }).filter(Boolean).join(', ');
+        subject.value = subject.defaultValue + ': ' + who.slice(0, 100);
+      }
       var data = new FormData(form);
       var opts = hasFile ? { method: 'POST', body: data }
         : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() };

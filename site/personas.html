@@ -278,6 +278,7 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0; }
 .field input, .field select, .field textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 13px 16px; border: 2px solid transparent; background: var(--field); color: var(--ink); border-radius: var(--r-sm); width: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .field textarea { min-height: 110px; resize: vertical; }
 .field input[type="file"] { padding: 11px; }
 .field [aria-invalid="true"] { border-color: var(--accent); }
@@ -401,16 +402,16 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
   </div>
   <section class="section two" style="align-items: start" aria-labelledby="cv-t">
     <div id="cv">
-      <form name="cv" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="form" id="cv-form" data-lead novalidate aria-labelledby="cv-t"><input type="hidden" name="form-name" value="cv"><p hidden><label>No completar: <input name="bot-field"></label></p>
+      <form name="cv" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="form" id="cv-form" data-lead novalidate aria-labelledby="cv-t"><input type="hidden" name="form-name" value="cv"><input type="hidden" name="subject" value="Nuevo CV"><p hidden><label>No completar: <input name="bot-field"></label></p>
         <h2 id="cv-t">Dejá tu CV</h2><p class="muted" style="font-size: 15px; margin-top: -6px">Lo sumamos a nuestra base para futuras búsquedas.</p>
         <div class="form-grid">
           <label class="field" for="cv-nombre">Nombre y apellido<input name="nombre" id="cv-nombre" type="text" autocomplete="name" required><span class="err" id="cv-nombre-err"></span></label>
           <label class="field" for="cv-email">Email<input name="email" id="cv-email" type="email" autocomplete="email" required><span class="err" id="cv-email-err"></span></label>
           <label class="field" for="cv-tel">Teléfono<input name="telefono" id="cv-tel" type="tel" autocomplete="tel" required><span class="err" id="cv-tel-err"></span></label>
-          <label class="field" for="cv-area">Área de interés<select name="area" id="cv-area"><option>Administración y finanzas</option><option>Comercial y ventas</option><option>Recursos Humanos</option><option>Tecnología</option><option>Operaciones y logística</option><option>Gerencia y dirección</option><option>Otra</option></select></label>
+          <div class="field"><label for="cv-area">Área de interés</label><select name="area" id="cv-area"><option>Administración y finanzas</option><option>Comercial y ventas</option><option>Recursos Humanos</option><option>Tecnología</option><option>Operaciones y logística</option><option>Gerencia y dirección</option><option>Otra</option></select></div>
         </div>
         <label class="field" for="cv-file">CV (PDF o Word, hasta 5 MB)<input name="cv" id="cv-file" type="file" accept=".pdf,.doc,.docx" required><span class="err" id="cv-file-err"></span></label>
-        <div><label class="consent" for="cv-ok"><input name="acepta-privacidad" type="checkbox" id="cv-ok" required><span>Acepto la <a href="privacidad.html">política de privacidad</a>. Mi CV se conserva hasta 24 meses.</span></label><span class="err" id="cv-ok-err"></span></div>
+        <div><div class="consent"><label class="visually-hidden" for="cv-ok">Privacidad</label><input name="acepta-privacidad" type="checkbox" id="cv-ok" value="Aceptada" required><label for="cv-ok">Acepto la <a href="privacidad.html">política de privacidad</a>. Mi CV se conserva hasta 24 meses.</label></div><span class="err" id="cv-ok-err"></span></div>
         <button class="btn btn-ink" type="submit">Enviar mi CV</button>
       </form>
       <div class="success" id="cv-form-ok" hidden tabindex="-1"><h3>¡Recibimos tu CV!</h3><p class="muted">Si tu perfil coincide con una búsqueda, te vamos a contactar.</p></div>
@@ -584,6 +585,12 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
       var label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
       var hasFile = !!form.querySelector('input[type="file"]');
+      /* Asunto del aviso por email: suma quién escribe */
+      var subject = form.elements.subject;
+      if (subject) {
+        var who = [form.elements.nombre, form.elements.organizacion].map(function (f) { return f ? f.value.trim() : ''; }).filter(Boolean).join(', ');
+        subject.value = subject.defaultValue + ': ' + who.slice(0, 100);
+      }
       var data = new FormData(form);
       var opts = hasFile ? { method: 'POST', body: data }
         : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() };

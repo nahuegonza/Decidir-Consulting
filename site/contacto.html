@@ -278,6 +278,7 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0; }
 .field input, .field select, .field textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 13px 16px; border: 2px solid transparent; background: var(--field); color: var(--ink); border-radius: var(--r-sm); width: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .field textarea { min-height: 110px; resize: vertical; }
 .field input[type="file"] { padding: 11px; }
 .field [aria-invalid="true"] { border-color: var(--accent); }
@@ -391,16 +392,16 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
     <div class="copy-row"><b id="k-mail">info@decidirconsulting.com.ar</b><button class="copy-btn" type="button" data-copy="k-mail">Copiar</button></div>
   </div>
   <div>
-    <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form" id="k-form" data-lead novalidate aria-label="Formulario de contacto"><input type="hidden" name="form-name" value="contacto"><p hidden><label>No completar: <input name="bot-field"></label></p>
+    <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form" id="k-form" data-lead novalidate aria-label="Formulario de contacto"><input type="hidden" name="form-name" value="contacto"><input type="hidden" name="subject" value="Nueva consulta"><p hidden><label>No completar: <input name="bot-field"></label></p>
       <div class="form-grid">
         <label class="field" for="k-nombre">Nombre y apellido<input id="k-nombre" name="nombre" type="text" autocomplete="name" required><span class="err" id="k-nombre-err"></span></label>
         <label class="field" for="k-email">Email<input id="k-email" name="email" type="email" autocomplete="email" required><span class="err" id="k-email-err"></span></label>
         <label class="field" for="k-org">Organización (opcional)<input id="k-org" name="organizacion" type="text" autocomplete="organization"></label>
         <label class="field" for="k-tel-in">Teléfono o WhatsApp<input id="k-tel-in" name="telefono" type="tel" autocomplete="tel"></label>
       </div>
-      <label class="field" for="k-svc">¿Sobre qué querés consultar?<select id="k-svc" name="servicio"><option>Estrategia y desarrollo organizacional</option><option>Cultura, clima y gestión del cambio</option><option>Liderazgo y coaching ejecutivo</option><option>Atracción y desarrollo de talento</option><option>People analytics</option><option>Soporte integral de Recursos Humanos</option><option>Coaching ejecutivo</option><option>Transición laboral</option><option>Otra consulta</option></select></label>
+      <div class="field"><label for="k-svc">¿Sobre qué querés consultar?</label><select id="k-svc" name="servicio"><option>Estrategia y desarrollo organizacional</option><option>Cultura, clima y gestión del cambio</option><option>Liderazgo y coaching ejecutivo</option><option>Atracción y desarrollo de talento</option><option>People analytics</option><option>Soporte integral de Recursos Humanos</option><option>Coaching ejecutivo</option><option>Transición laboral</option><option>Otra consulta</option></select></div>
       <label class="field" for="k-msg">Tu consulta<textarea id="k-msg" name="consulta" required></textarea><span class="err" id="k-msg-err"></span></label>
-      <div><label class="consent" for="k-ok"><input name="acepta-privacidad" type="checkbox" id="k-ok" required><span>Acepto la <a href="privacidad.html">política de privacidad</a> y el tratamiento de mis datos (Ley 25.326).</span></label><span class="err" id="k-ok-err"></span></div>
+      <div><div class="consent"><label class="visually-hidden" for="k-ok">Privacidad</label><input name="acepta-privacidad" type="checkbox" id="k-ok" value="Aceptada" required><label for="k-ok">Acepto la <a href="privacidad.html">política de privacidad</a> y el tratamiento de mis datos (Ley 25.326).</label></div><span class="err" id="k-ok-err"></span></div>
       <button class="btn btn-ink" type="submit">Enviar consulta</button>
     </form>
     <div class="success" id="k-form-ok" hidden tabindex="-1"><h3>¡Recibimos tu consulta!</h3><p class="muted">Te respondemos en menos de 24 horas hábiles. Si es urgente, escribinos por WhatsApp.</p></div>
@@ -573,6 +574,12 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
       var label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
       var hasFile = !!form.querySelector('input[type="file"]');
+      /* Asunto del aviso por email: suma quién escribe */
+      var subject = form.elements.subject;
+      if (subject) {
+        var who = [form.elements.nombre, form.elements.organizacion].map(function (f) { return f ? f.value.trim() : ''; }).filter(Boolean).join(', ');
+        subject.value = subject.defaultValue + ': ' + who.slice(0, 100);
+      }
       var data = new FormData(form);
       var opts = hasFile ? { method: 'POST', body: data }
         : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() };

@@ -278,6 +278,7 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0; }
 .field input, .field select, .field textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 13px 16px; border: 2px solid transparent; background: var(--field); color: var(--ink); border-radius: var(--r-sm); width: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .field textarea { min-height: 110px; resize: vertical; }
 .field input[type="file"] { padding: 11px; }
 .field [aria-invalid="true"] { border-color: var(--accent); }
@@ -387,7 +388,7 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
       <p class="lead" style="margin-top: 22px">Antes de decidir el próximo paso, una primera lectura de tu estructura, tu cultura, tu liderazgo y tu talento, con prioridades claras para alinearlos a la estrategia del negocio.</p>
       <div class="tips" style="margin-top: 24px"><div class="deliver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Reunión de diagnóstico sin costo con la dirección</span></div><div class="deliver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Informe con fortalezas, brechas y prioridades</span></div><div class="deliver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Conducido por una directora con más de 20 años en RRHH y desarrollo organizacional</span></div></div></div>
     <div id="formulario">
-      <form name="diagnostico" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form" id="d-form" data-lead novalidate aria-labelledby="d-t"><input type="hidden" name="form-name" value="diagnostico"><p hidden><label>No completar: <input name="bot-field"></label></p>
+      <form name="diagnostico" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form" id="d-form" data-lead novalidate aria-labelledby="d-t"><input type="hidden" name="form-name" value="diagnostico"><input type="hidden" name="subject" value="Nuevo pedido de diagnóstico"><p hidden><label>No completar: <input name="bot-field"></label></p>
         <h2 id="d-t">Pedí tu diagnóstico sin costo</h2><p class="muted" style="font-size: 15px; margin-top: -6px">Te contactamos en menos de 24 h hábiles.</p>
         <div class="form-grid">
           <label class="field" for="d-nombre">Nombre y apellido<input name="nombre" id="d-nombre" type="text" autocomplete="name" required><span class="err" id="d-nombre-err"></span></label>
@@ -397,12 +398,12 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
           <label class="field" for="d-email">Email laboral<input name="email" id="d-email" type="email" autocomplete="email" required><span class="err" id="d-email-err"></span></label>
           <label class="field" for="d-tel">WhatsApp (opcional)<input name="telefono" id="d-tel" type="tel" autocomplete="tel"></label>
         </div>
-        <label class="field" for="d-des">Principal desafío<select name="desafio" id="d-des"><option>Crecimiento y estructura</option><option>Cambio cultural o transformación digital</option><option>Liderazgo y sucesión</option><option>Clima y compromiso</option><option>Talento para posiciones clave</option><option>Gestión integral de RRHH</option></select></label>
+        <div class="field"><label for="d-des">Principal desafío</label><select name="desafio" id="d-des"><option>Crecimiento y estructura</option><option>Cambio cultural o transformación digital</option><option>Liderazgo y sucesión</option><option>Clima y compromiso</option><option>Talento para posiciones clave</option><option>Gestión integral de RRHH</option></select></div>
         <div class="form-grid">
-          <label class="field" for="d-tam">Tamaño (personas)<select name="tamano" id="d-tam"><option value="Hasta 50 personas">Hasta 50</option><option value="51 a 200 personas" selected>51 a 200</option><option value="201 a 1.000 personas">201 a 1.000</option><option value="Más de 1.000 personas">Más de 1.000</option></select></label>
+          <div class="field"><label for="d-tam">Tamaño (personas)</label><select name="tamano" id="d-tam"><option value="Hasta 50 personas">Hasta 50</option><option value="51 a 200 personas" selected>51 a 200</option><option value="201 a 1.000 personas">201 a 1.000</option><option value="Más de 1.000 personas">Más de 1.000</option></select></div>
           <label class="field" for="d-cargo">Cargo (opcional)<input name="cargo" id="d-cargo" type="text" autocomplete="organization-title"></label>
         </div>
-        <div><label class="consent" for="d-ok"><input name="acepta-privacidad" type="checkbox" id="d-ok" required><span>Acepto la <a href="privacidad.html">política de privacidad</a>.</span></label><span class="err" id="d-ok-err"></span></div>
+        <div><div class="consent"><label class="visually-hidden" for="d-ok">Privacidad</label><input name="acepta-privacidad" type="checkbox" id="d-ok" value="Aceptada" required><label for="d-ok">Acepto la <a href="privacidad.html">política de privacidad</a>.</label></div><span class="err" id="d-ok-err"></span></div>
         <button class="btn btn-accent" type="submit">Pedir diagnóstico</button>
       </form>
       <div class="success" id="d-form-ok" hidden tabindex="-1"><h3>¡Recibimos tu pedido!</h3><p class="muted">Te escribimos en menos de 24 horas hábiles para coordinar la reunión de diagnóstico.</p></div>
@@ -578,6 +579,12 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
       var label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
       var hasFile = !!form.querySelector('input[type="file"]');
+      /* Asunto del aviso por email: suma quién escribe */
+      var subject = form.elements.subject;
+      if (subject) {
+        var who = [form.elements.nombre, form.elements.organizacion].map(function (f) { return f ? f.value.trim() : ''; }).filter(Boolean).join(', ');
+        subject.value = subject.defaultValue + ': ' + who.slice(0, 100);
+      }
       var data = new FormData(form);
       var opts = hasFile ? { method: 'POST', body: data }
         : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() };
