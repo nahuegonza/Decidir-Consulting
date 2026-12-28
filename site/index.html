@@ -323,12 +323,21 @@ details.qa p { padding: 0 24px 20px; color: var(--muted); }
 .footer a:hover { color: var(--on-deep); text-decoration: underline; }
 .footer-bottom { border-top: 1px solid var(--deep-2); margin-top: 40px; padding-top: 22px; font-size: 13.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .wa-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); height: 58px; min-width: 58px; padding: 0 15px; border-radius: 999px; background: #1E7A45; color: #FFFFFF; display: flex; align-items: center; font-weight: 600; box-shadow: 0 12px 28px rgba(20, 10, 30, .28); z-index: 40; transition: transform .2s ease; }
-.wa-float svg { flex-shrink: 0; }
-.wa-float span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .3s ease, padding .3s ease, opacity .2s ease; }
-.wa-float:focus-visible span { max-width: 140px; padding: 0 7px 0 10px; opacity: 1; }
+.wa-float { animation: wa-in .6s cubic-bezier(.34, 1.56, .64, 1) .8s backwards; }
+.wa-float::before, .wa-float::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #1E7A45; opacity: 0; pointer-events: none; animation: wa-ring 6s ease-out 2s infinite; }
+.wa-float::after { animation-delay: 2.35s; }
+.wa-float svg { flex-shrink: 0; animation: wa-wiggle 6s ease-in-out 2s infinite; }
+@keyframes wa-in { from { opacity: 0; transform: scale(.3); } }
+@keyframes wa-ring { 0% { opacity: .45; transform: scale(1); } 25%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes wa-wiggle { 0%, 16%, 100% { transform: none; } 3% { transform: rotate(-14deg) scale(1.1); } 6% { transform: rotate(12deg) scale(1.1); } 9% { transform: rotate(-8deg) scale(1.06); } 12% { transform: rotate(5deg); } }
+@keyframes wa-hop { 0%, 100% { transform: none; } 35% { transform: rotate(-16deg) scale(1.2); } 70% { transform: rotate(8deg) scale(1.05); } }
+.wa-float span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .4s cubic-bezier(.22, 1, .36, 1), padding .4s cubic-bezier(.22, 1, .36, 1), opacity .25s ease; }
+.wa-float:focus-visible span { max-width: 110px; padding: 0 7px 0 10px; opacity: 1; }
 @media (hover: hover) {
   .wa-float:hover { transform: translateY(-3px); }
-  .wa-float:hover span { max-width: 140px; padding: 0 7px 0 10px; opacity: 1; }
+  .wa-float:hover::before, .wa-float:hover::after { animation: none; }
+  .wa-float:hover svg { animation: wa-hop .5s ease; }
+  .wa-float:hover span { max-width: 110px; padding: 0 7px 0 10px; opacity: 1; }
 }
 
 /* Responsive */
